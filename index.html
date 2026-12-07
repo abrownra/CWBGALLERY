@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html>
 <head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OCWB Gallery</title>
 <style>
-
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, sans-serif;
@@ -36,28 +37,33 @@ body {
   border-radius: 10px;
   cursor: pointer;
   display: block;
-
+  background: #eeeeee; /* shows a gray tile while loading instead of blank white */
   transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Hide tiles whose image failed to load so they don't leave holes */
+.gallery img.failed {
+  display: none;
 }
 
 /* Hover */
 .gallery img:hover {
-  transform: scale(1.1);
-  box-shadow: 0 12px 30px rgba(0,0,0,0.8);
+  transform: scale(1.05);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+  position: relative;
+  z-index: 1;
 }
 
-/* Lightbox (keep dark for contrast) */
+/* Lightbox */
 .lightbox {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  inset: 0;
   background: rgba(0,0,0,0.9);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 9999;
+  animation: fadeIn 0.2s ease;
 }
 
 .lightbox img {
@@ -75,12 +81,11 @@ body {
   color: #ffffff;
   opacity: 0.7;
 }
-/* Animation */
-@keyframes fadeIn {
-  from {opacity: 0;}
-  to {opacity: 1;}
-}
 
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
 </style>
 </head>
 
@@ -89,116 +94,102 @@ body {
 <div class="header">OCWB Gallery</div>
 
 <div class="gallery">
-  <img src="https://richmondgov.sharepoint.com/sites/CWBAll-Staff/Shared%20Documents/Forms/AllItems.aspx?sortField=Modified&isAscending=false&viewid=ece6e503%2Da467%2D4001%2D905b%2D0d83cbed1372&id=%2Fsites%2FCWBAll%2DStaff%2FShared%20Documents%2FMy%20OCWB%2FPhoto%20Gallery%2FYouth%20Works%20RVA%20Summer%20Program%2F7%2E17%2E26%2Ejpg&parent=%2Fsites%2FCWBAll%2DStaff%2FShared%20Documents%2FMy%20OCWB%2FPhoto%20Gallery%2FYouth%20Works%20RVA%20Summer%20Program">
-  <img src="https://richmondgov.sharepoint.com/sites/CWBAll-Staff/Shared%20Documents/Forms/AllItems.aspx?sortField=Modified&isAscending=false&id=%2Fsites%2FCWBAll%2DStaff%2FShared%20Documents%2FMy%20OCWB%2FPhoto%20Gallery%2FYouth%20Works%20RVA%20Summer%20Program%2F1dbfe53a%2Dd3e1%2D4609%2Db0fc%2D5e2a5349adca%2Ejpg&viewid=ece6e503%2Da467%2D4001%2D905b%2D0d83cbed1372&parent=%2Fsites%2FCWBAll%2DStaff%2FShared%20Documents%2FMy%20OCWB%2FPhoto%20Gallery%2FYouth%20Works%20RVA%20Summer%20Program">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/vacu082520268.jfif?d=w93020e9028024fa4bee94cbea0a7d159&csf=1&web=1&e=Vvlbh4">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/vacu082520266.jfif?d=w9d5bd9f881244afea9bf33554c9f9aa7&csf=1&web=1&e=Mz9HuG">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/vacu0825202614.jfif?d=w125642caaee343a592c0f27fab4b5e39&csf=1&web=1&e=SNst5H">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/vacu0825202613.jfif?d=w247d92acd5ae4188b905b9e49be1b6c5&csf=1&web=1&e=Ta9Rmc">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/vacu0825202612.jfif?d=w7f2fa6af53ac4279982a6430d9187081&csf=1&web=1&e=s1TfAh">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/vacu0825202611.jfif?d=wc2fa1b70b4904ee0a1f52fa3dd2b75b0&csf=1&web=1&e=R531Eu">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/vacu080520269.jfif?d=w85069516fb3c47d8b62a083330a9fc78&csf=1&web=1&e=fuaKo3">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/vacu080520267.jfif?d=w7365a4acb09545ffb222e4e2bda4de17&csf=1&web=1&e=7d1luo">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/vacu080520263.jfif?d=w244036c673b3464987d677660efa886a&csf=1&web=1&e=4uDK04">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/vacu080520262.jfif?d=wd9fecc1eaed54f64bb525b354060f307&csf=1&web=1&e=NGfXPo">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/vacu0805202610.jfif?d=wf05217c6c70c4338a7ef103ecefc3134&csf=1&web=1&e=s0RKzY">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/vacu08005261.jfif?d=w63f7ee42578e41dfad7fe43fe2e7e77f&csf=1&web=1&e=ZxQzB3">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/IMG_3378.jpeg?d=we939e080447e483d931ce625226ec87e&csf=1&web=1&e=KpNDiA">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/IMG_3377.jpeg?d=w13abd34285b84956a202361557fa1655&csf=1&web=1&e=m5JiY0">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/IMG_3376.jpeg?d=w5aa7b442a825403faa9c85213967d2c4&csf=1&web=1&e=I6ICg0">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/IMG_1274.jpeg?d=we9d8b27ecc784608ba3909b8c3dfdf0f&csf=1&web=1&e=6G4wxH">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/IMG_1272.jpeg?d=w070f96a3b1ff4344ada89db7cf35246e&csf=1&web=1&e=XIIxgS">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/IMG_1264.jpeg?d=w7722d6d541f34070b929970d0af2dae1&csf=1&web=1&e=Puqcvw">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/IMG_1262.jpeg?d=w88baaf3c221742b9a8c1f69164d5013b&csf=1&web=1&e=9RccVQ">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/IMG_1257.jpeg?d=wa52e890fbe73425fa1c32af12ae80fb0&csf=1&web=1&e=erOskb">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/0825202612vacu.jfif?d=w3ebe57f196a44ef8b7bbf8ba09a7eb5e&csf=1&web=1&e=Uq7Vu4">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Youth%20Works%20RVA%20Summer%20Program/fe1dfdd7-9d05-4036-8a2c-0a79fad6ce46.jpg?d=wf769ef009a484aaab894bd5c3371fba5&csf=1&web=1&e=u93pQX">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Youth%20Works%20RVA%20Summer%20Program/f3ccce60-f42b-47c1-b750-00f52c22829a.jpg?d=w4dfc37895f5b4aaa90411e561676ee9f&csf=1&web=1&e=4L6NBm">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Youth%20Works%20RVA%20Summer%20Program/dd528e82-784c-4709-a304-482939179b8b.jpg?d=w4de765c2529c414da1ac7734fc885ec9&csf=1&web=1&e=Lv8V11">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Youth%20Works%20RVA%20Summer%20Program/7430ac17-9f2a-4a89-a615-e3241a51e1f1.jpg?d=w222951f111c848d8b62d6a4bf90c984d&csf=1&web=1&e=BdY42E">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Youth%20Works%20RVA%20Summer%20Program/7.17.26.jpg?d=wad4c2ea9d4f74dfe8414db254546d45d&csf=1&web=1&e=pDqAPv">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Youth%20Works%20RVA%20Summer%20Program/3ec1501e-1171-4722-9cbb-be1e0700ff8a.jpg?d=wd5a748463f43472aa2b90dbdc833ab7b&csf=1&web=1&e=gfXj5d">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Youth%20Works%20RVA%20Summer%20Program/3a776aac-4e71-479b-ab3e-0f8b1ac089b5.jpg?d=w1a52e76dbfc44f5a8e66560f1fee7d52&csf=1&web=1&e=XGz64R">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Youth%20Works%20RVA%20Summer%20Program/2f9a0ee2-b1ac-4069-b4be-b5e3f83e11ad.jpg?d=w904a266e011249ad9be16293f765425d&csf=1&web=1&e=9qn5Hl">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Youth%20Works%20RVA%20Summer%20Program/1faab3a0-1c3c-4649-996e-bf9292e9bb1c.jpg?d=w0cb882f18f4e43d8a523b7ab63a6a451&csf=1&web=1&e=R3U0Eb">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Youth%20Works%20RVA%20Summer%20Program/1dbfe53a-d3e1-4609-b0fc-5e2a5349adca.jpg?d=w5c5c15452abf4adebb575814567a7284&csf=1&web=1&e=cMbP6T">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Youth%20Works%20RVA%20Summer%20Program/184d1ff6-22c3-4076-9a46-5b63e90993fb.jpg?d=we57260315abd4521af61b36545ef3acf&csf=1&web=1&e=cnNH1C">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Wealth%20Building%20Photos/mmct5.jpg?d=w2f1e5d3024534059a953fe79697a76af&csf=1&web=1&e=aKIJtb">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Wealth%20Building%20Photos/mmct4.jpg?d=wc5a718f5a40d49b8bc63ef2afc5b3ae2&csf=1&web=1&e=t7dDg3">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Wealth%20Building%20Photos/mmct3.jpg?d=w8b7c2680808a4e8dae8721c676c4047a&csf=1&web=1&e=lkxPzi">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Wealth%20Building%20Photos/mmct2.jpg?d=w4d6a1d61e6d84e49885d01e061348e3f&csf=1&web=1&e=Jhaxj5">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Wealth%20Building%20Photos/mmct.jpg?d=w0e364ae21b274860aebc07f9a79950ca&csf=1&web=1&e=Vh5dc3">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Wealth%20Building%20Photos/mds4.jpg?d=wbbeeda9a8871443aa626475b4b669d52&csf=1&web=1&e=UVK1cA">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Wealth%20Building%20Photos/mds3.jpg?d=w41747878ca7a4d48ae5418eb0daa40c5&csf=1&web=1&e=5DZO81">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Wealth%20Building%20Photos/mds1.jpg?d=w13ca702b3f8e426fb6baab4ab54c18f0&csf=1&web=1&e=wiRg9J">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Wealth%20Building%20Photos/mbd.jpg?d=w0b5a66bbcd8548c3a2fc298317e5f28c&csf=1&web=1&e=5rB01y">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Wealth%20Building%20Photos/kit5.jpg?d=w499f6cb6536446ec817cdfd57f3e3e9f&csf=1&web=1&e=hUTpyK">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Wealth%20Building%20Photos/kit4.jpg?d=w9ac01b20a40b4856a91db9dc38c0e8da&csf=1&web=1&e=Hv2egC">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Wealth%20Building%20Photos/kit.jpg?d=w54960b1988934e8a9020d4b599be2510&csf=1&web=1&e=Cs5qRM">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Wealth%20Building%20Photos/cna4.jpg?d=w1f1c1e5847cb42ed8bc5305b30beae7d&csf=1&web=1&e=4Nm5ev">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Wealth%20Building%20Photos/cna3.jpg?d=wd2afa08d03a640b6ab0049acfd550404&csf=1&web=1&e=PNgphT">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Wealth%20Building%20Photos/cert8.jpg?d=w679b2649952845029fe257bdff89bcb4&csf=1&web=1&e=jjy3vo">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Wealth%20Building%20Photos/cna1.jpg?d=w1c76a2f8683641ee8f03fb2381a96051&csf=1&web=1&e=WqLomw">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Wealth%20Building%20Photos/cna2.jpg?d=wd7f72779108f4ba4b7a7129ea2a5b993&csf=1&web=1&e=qlD0AI">
-  <img src="https://richmondgov.sharepoint.com/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/IMG_1264.jpeg">
-  <img src="https://richmondgov.sharepoint.com/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/IMG_1257.jpeg">
-  <img src="https://richmondgov.sharepoint.com/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/IMG_1262.jpeg">
-  <img src="https://richmondgov.sharepoint.com/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/IMG_1272.jpeg">
-  <img src="https://richmondgov.sharepoint.com/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/IMG_3378.jpeg">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Wealth%20Building%20Photos/cna4.jpg?csf=1&web=1&e=3DIhST">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Wealth%20Building%20Photos/cert8.jpg?csf=1&web=1&e=oHClyW">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Wealth%20Building%20Photos/cna1.jpg?csf=1&web=1&e=mHMzq4">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Wealth%20Building%20Photos/cna2.jpg?csf=1&web=1&e=z2KZyx">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Wealth%20Building%20Photos/cna3.jpg?csf=1&web=1&e=ET7SGB">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Wealth%20Building%20Photos/kit.jpg?csf=1&web=1&e=JT5FNn">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Wealth%20Building%20Photos/kit.jpg?csf=1&web=1&e=JT5FNn">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Wealth%20Building%20Photos/kit5.jpg?csf=1&web=1&e=Lyy1hA">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Wealth%20Building%20Photos/mds1.jpg?csf=1&web=1&e=60gFNj">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Wealth%20Building%20Photos/mds4.jpg?csf=1&web=1&e=GH5Kq0">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Wealth%20Building%20Photos/mmct4.jpg?csf=1&web=1&e=XIQXNi">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Wealth%20Building%20Photos/mmct3.jpg?csf=1&web=1&e=hFL16U">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Wealth%20Building%20Photos/mmct5.jpg?csf=1&web=1&e=PMnM4K">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Youth%20Works%20RVA%20Summer%20Program/184d1ff6-22c3-4076-9a46-5b63e90993fb.jpg?csf=1&web=1&e=dI99AD">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Youth%20Works%20RVA%20Summer%20Program/1faab3a0-1c3c-4649-996e-bf9292e9bb1c.jpg?csf=1&web=1&e=qP29pW">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Youth%20Works%20RVA%20Summer%20Program/2f9a0ee2-b1ac-4069-b4be-b5e3f83e11ad.jpg?csf=1&web=1&e=xKUZJW">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Youth%20Works%20RVA%20Summer%20Program/3a776aac-4e71-479b-ab3e-0f8b1ac089b5.jpg?csf=1&web=1&e=eQLl1I">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Youth%20Works%20RVA%20Summer%20Program/7430ac17-9f2a-4a89-a615-e3241a51e1f1.jpg?csf=1&web=1&e=RoO4dX">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Youth%20Works%20RVA%20Summer%20Program/dd528e82-784c-4709-a304-482939179b8b.jpg?csf=1&web=1&e=aPRdB6">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Youth%20Works%20RVA%20Summer%20Program/f3ccce60-f42b-47c1-b750-00f52c22829a.jpg?csf=1&web=1&e=cMhawV">
-  <img src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Youth%20Works%20RVA%20Summer%20Program/fe1dfdd7-9d05-4036-8a2c-0a79fad6ce46.jpg?csf=1&web=1&e=Y2G8K3">
-  
+  <img loading="lazy" alt="OCWB event" src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/vacu082520268.jfif?d=w93020e9028024fa4bee94cbea0a7d159&csf=1&web=1&e=Vvlbh4">
+  <img loading="lazy" alt="OCWB event" src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/vacu082520266.jfif?d=w9d5bd9f881244afea9bf33554c9f9aa7&csf=1&web=1&e=Mz9HuG">
+  <img loading="lazy" alt="OCWB event" src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/vacu0825202614.jfif?d=w125642caaee343a592c0f27fab4b5e39&csf=1&web=1&e=SNst5H">
+  <img loading="lazy" alt="OCWB event" src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/vacu0825202613.jfif?d=w247d92acd5ae4188b905b9e49be1b6c5&csf=1&web=1&e=Ta9Rmc">
+  <img loading="lazy" alt="OCWB event" src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/vacu0825202612.jfif?d=w7f2fa6af53ac4279982a6430d9187081&csf=1&web=1&e=s1TfAh">
+  <img loading="lazy" alt="OCWB event" src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/vacu0825202611.jfif?d=wc2fa1b70b4904ee0a1f52fa3dd2b75b0&csf=1&web=1&e=R531Eu">
+  <img loading="lazy" alt="OCWB event" src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/vacu080520269.jfif?d=w85069516fb3c47d8b62a083330a9fc78&csf=1&web=1&e=fuaKo3">
+  <img loading="lazy" alt="OCWB event" src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/vacu080520267.jfif?d=w7365a4acb09545ffb222e4e2bda4de17&csf=1&web=1&e=7d1luo">
+  <img loading="lazy" alt="OCWB event" src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/vacu080520263.jfif?d=w244036c673b3464987d677660efa886a&csf=1&web=1&e=4uDK04">
+  <img loading="lazy" alt="OCWB event" src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/vacu080520262.jfif?d=wd9fecc1eaed54f64bb525b354060f307&csf=1&web=1&e=NGfXPo">
+  <img loading="lazy" alt="OCWB event" src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/vacu0805202610.jfif?d=wf05217c6c70c4338a7ef103ecefc3134&csf=1&web=1&e=s0RKzY">
+  <img loading="lazy" alt="OCWB event" src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/vacu08005261.jfif?d=w63f7ee42578e41dfad7fe43fe2e7e77f&csf=1&web=1&e=ZxQzB3">
+  <img loading="lazy" alt="OCWB event" src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/IMG_3378.jpeg?d=we939e080447e483d931ce625226ec87e&csf=1&web=1&e=KpNDiA">
+  <img loading="lazy" alt="OCWB event" src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/IMG_3377.jpeg?d=w13abd34285b84956a202361557fa1655&csf=1&web=1&e=m5JiY0">
+  <img loading="lazy" alt="OCWB event" src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/IMG_3376.jpeg?d=w5aa7b442a825403faa9c85213967d2c4&csf=1&web=1&e=I6ICg0">
+  <img loading="lazy" alt="OCWB event" src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/IMG_1274.jpeg?d=we9d8b27ecc784608ba3909b8c3dfdf0f&csf=1&web=1&e=6G4wxH">
+  <img loading="lazy" alt="OCWB event" src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/IMG_1272.jpeg?d=w070f96a3b1ff4344ada89db7cf35246e&csf=1&web=1&e=XIIxgS">
+  <img loading="lazy" alt="OCWB event" src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/IMG_1264.jpeg?d=w7722d6d541f34070b929970d0af2dae1&csf=1&web=1&e=Puqcvw">
+  <img loading="lazy" alt="OCWB event" src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/IMG_1262.jpeg?d=w88baaf3c221742b9a8c1f69164d5013b&csf=1&web=1&e=9RccVQ">
+  <img loading="lazy" alt="OCWB event" src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/IMG_1257.jpeg?d=wa52e890fbe73425fa1c32af12ae80fb0&csf=1&web=1&e=erOskb">
+  <img loading="lazy" alt="OCWB event" src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/0825202612vacu.jfif?d=w3ebe57f196a44ef8b7bbf8ba09a7eb5e&csf=1&web=1&e=Uq7Vu4">
+  <img loading="lazy" alt="Youth Works RVA Summer Program" src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Youth%20Works%20RVA%20Summer%20Program/fe1dfdd7-9d05-4036-8a2c-0a79fad6ce46.jpg?d=wf769ef009a484aaab894bd5c3371fba5&csf=1&web=1&e=u93pQX">
+  <img loading="lazy" alt="Youth Works RVA Summer Program" src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Youth%20Works%20RVA%20Summer%20Program/f3ccce60-f42b-47c1-b750-00f52c22829a.jpg?d=w4dfc37895f5b4aaa90411e561676ee9f&csf=1&web=1&e=4L6NBm">
+  <img loading="lazy" alt="Youth Works RVA Summer Program" src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Youth%20Works%20RVA%20Summer%20Program/dd528e82-784c-4709-a304-482939179b8b.jpg?d=w4de765c2529c414da1ac7734fc885ec9&csf=1&web=1&e=Lv8V11">
+  <img loading="lazy" alt="Youth Works RVA Summer Program" src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Youth%20Works%20RVA%20Summer%20Program/7430ac17-9f2a-4a89-a615-e3241a51e1f1.jpg?d=w222951f111c848d8b62d6a4bf90c984d&csf=1&web=1&e=BdY42E">
+  <img loading="lazy" alt="Youth Works RVA Summer Program" src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Youth%20Works%20RVA%20Summer%20Program/7.17.26.jpg?d=wad4c2ea9d4f74dfe8414db254546d45d&csf=1&web=1&e=pDqAPv">
+  <img loading="lazy" alt="Youth Works RVA Summer Program" src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Youth%20Works%20RVA%20Summer%20Program/3ec1501e-1171-4722-9cbb-be1e0700ff8a.jpg?d=wd5a748463f43472aa2b90dbdc833ab7b&csf=1&web=1&e=gfXj5d">
+  <img loading="lazy" alt="Youth Works RVA Summer Program" src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Youth%20Works%20RVA%20Summer%20Program/3a776aac-4e71-479b-ab3e-0f8b1ac089b5.jpg?d=w1a52e76dbfc44f5a8e66560f1fee7d52&csf=1&web=1&e=XGz64R">
+  <img loading="lazy" alt="Youth Works RVA Summer Program" src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Youth%20Works%20RVA%20Summer%20Program/2f9a0ee2-b1ac-4069-b4be-b5e3f83e11ad.jpg?d=w904a266e011249ad9be16293f765425d&csf=1&web=1&e=9qn5Hl">
+  <img loading="lazy" alt="Youth Works RVA Summer Program" src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Youth%20Works%20RVA%20Summer%20Program/1faab3a0-1c3c-4649-996e-bf9292e9bb1c.jpg?d=w0cb882f18f4e43d8a523b7ab63a6a451&csf=1&web=1&e=R3U0Eb">
+  <img loading="lazy" alt="Youth Works RVA Summer Program" src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Youth%20Works%20RVA%20Summer%20Program/1dbfe53a-d3e1-4609-b0fc-5e2a5349adca.jpg?d=w5c5c15452abf4adebb575814567a7284&csf=1&web=1&e=cMbP6T">
+  <img loading="lazy" alt="Youth Works RVA Summer Program" src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Youth%20Works%20RVA%20Summer%20Program/184d1ff6-22c3-4076-9a46-5b63e90993fb.jpg?d=we57260315abd4521af61b36545ef3acf&csf=1&web=1&e=cnNH1C">
+  <img loading="lazy" alt="Wealth Building program" src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Wealth%20Building%20Photos/mmct5.jpg?d=w2f1e5d3024534059a953fe79697a76af&csf=1&web=1&e=aKIJtb">
+  <img loading="lazy" alt="Wealth Building program" src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Wealth%20Building%20Photos/mmct4.jpg?d=wc5a718f5a40d49b8bc63ef2afc5b3ae2&csf=1&web=1&e=t7dDg3">
+  <img loading="lazy" alt="Wealth Building program" src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Wealth%20Building%20Photos/mmct3.jpg?d=w8b7c2680808a4e8dae8721c676c4047a&csf=1&web=1&e=lkxPzi">
+  <img loading="lazy" alt="Wealth Building program" src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Wealth%20Building%20Photos/mmct2.jpg?d=w4d6a1d61e6d84e49885d01e061348e3f&csf=1&web=1&e=Jhaxj5">
+  <img loading="lazy" alt="Wealth Building program" src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Wealth%20Building%20Photos/mmct.jpg?d=w0e364ae21b274860aebc07f9a79950ca&csf=1&web=1&e=Vh5dc3">
+  <img loading="lazy" alt="Wealth Building program" src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Wealth%20Building%20Photos/mds4.jpg?d=wbbeeda9a8871443aa626475b4b669d52&csf=1&web=1&e=UVK1cA">
+  <img loading="lazy" alt="Wealth Building program" src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Wealth%20Building%20Photos/mds3.jpg?d=w41747878ca7a4d48ae5418eb0daa40c5&csf=1&web=1&e=5DZO81">
+  <img loading="lazy" alt="Wealth Building program" src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Wealth%20Building%20Photos/mds1.jpg?d=w13ca702b3f8e426fb6baab4ab54c18f0&csf=1&web=1&e=wiRg9J">
+  <img loading="lazy" alt="Wealth Building program" src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Wealth%20Building%20Photos/mbd.jpg?d=w0b5a66bbcd8548c3a2fc298317e5f28c&csf=1&web=1&e=5rB01y">
+  <img loading="lazy" alt="Wealth Building program" src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Wealth%20Building%20Photos/kit5.jpg?d=w499f6cb6536446ec817cdfd57f3e3e9f&csf=1&web=1&e=hUTpyK">
+  <img loading="lazy" alt="Wealth Building program" src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Wealth%20Building%20Photos/kit4.jpg?d=w9ac01b20a40b4856a91db9dc38c0e8da&csf=1&web=1&e=Hv2egC">
+  <img loading="lazy" alt="Wealth Building program" src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Wealth%20Building%20Photos/kit.jpg?d=w54960b1988934e8a9020d4b599be2510&csf=1&web=1&e=Cs5qRM">
+  <img loading="lazy" alt="Wealth Building program" src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Wealth%20Building%20Photos/cna4.jpg?d=w1f1c1e5847cb42ed8bc5305b30beae7d&csf=1&web=1&e=4Nm5ev">
+  <img loading="lazy" alt="Wealth Building program" src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Wealth%20Building%20Photos/cna3.jpg?d=wd2afa08d03a640b6ab0049acfd550404&csf=1&web=1&e=PNgphT">
+  <img loading="lazy" alt="Wealth Building program" src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Wealth%20Building%20Photos/cert8.jpg?d=w679b2649952845029fe257bdff89bcb4&csf=1&web=1&e=jjy3vo">
+  <img loading="lazy" alt="Wealth Building program" src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Wealth%20Building%20Photos/cna1.jpg?d=w1c76a2f8683641ee8f03fb2381a96051&csf=1&web=1&e=WqLomw">
+  <img loading="lazy" alt="Wealth Building program" src="https://richmondgov.sharepoint.com/:i:/r/sites/CWBAll-Staff/Shared%20Documents/My%20OCWB/Photo%20Gallery/Wealth%20Building%20Photos/cna2.jpg?d=wd7f72779108f4ba4b7a7129ea2a5b993&csf=1&web=1&e=qlD0AI">
 </div>
 
 <script>
-const images = document.querySelectorAll('.gallery img');
-let currentIndex = 0;
+const gallery = document.querySelector('.gallery');
+
+// Hide any image that fails to load
+gallery.querySelectorAll('img').forEach(img => {
+  img.addEventListener('error', () => img.classList.add('failed'));
+});
+
+// Only browse images that actually loaded
+function visibleImages() {
+  return [...gallery.querySelectorAll('img:not(.failed)')];
+}
+
+function closeLightbox() {
+  const overlay = document.querySelector('.lightbox');
+  if (overlay) overlay.remove();
+  document.onkeydown = null;
+}
 
 function showImage(index) {
+  closeLightbox();
+  const list = visibleImages();
+  if (!list.length) return;
+  const img = list[index];
+
   const overlay = document.createElement('div');
   overlay.className = 'lightbox';
-
   overlay.innerHTML = `
-    <div class="close-hint">Click anywhere to close</div>
-    <img src="${images[index].src}">
+    <div class="close-hint">Click anywhere or press Esc to close · ← → to browse</div>
+    <img src="${img.src}" alt="${img.alt}">
   `;
-
-  overlay.onclick = () => overlay.remove();
-
+  overlay.onclick = closeLightbox;
   document.body.appendChild(overlay);
 
   document.onkeydown = (e) => {
-    if (e.key === 'ArrowRight') {
-      overlay.remove();
-      showImage((index + 1) % images.length);
-    }
-    if (e.key === 'ArrowLeft') {
-      overlay.remove();
-      showImage((index - 1 + images.length) % images.length);
-    }
+    if (e.key === 'ArrowRight') showImage((index + 1) % list.length);
+    if (e.key === 'ArrowLeft')  showImage((index - 1 + list.length) % list.length);
+    if (e.key === 'Escape')     closeLightbox();
   };
 }
 
-images.forEach((img, index) => {
-  img.onclick = () => showImage(index);
+gallery.addEventListener('click', (e) => {
+  if (e.target.tagName !== 'IMG') return;
+  showImage(visibleImages().indexOf(e.target));
 });
 </script>
+</body>
+</html>
